@@ -3,6 +3,15 @@
 Prototype for the MAITRI project (Multiscale Atmospheric variability Tracking tool for precursors of Extreme events over
 India; PI Dr. A. Nikumbh, IIT Bombay). Status: **work in progress** (first build 13 Nov 2026; last update 19 Nov 2026).
 
+## Trial run: 12 June – 20 July 2006, every 12 hours
+
+![Trial run, 12 Jun - 20 Jul 2006: ERA5 rain, MOAAP objects, MISO bands and phase, LPS (v2, T42), MTC and India ARs](docs/figures/trial_run_2006.gif)
+
+Rain (ERA5) with MOAAP objects, and our layers on top: **LPS** (red dot + track; e.g. the deep depression from the Bay of
+Bengal, 28 Jun – 7 Jul), **MTC** (purple square; Arabian Sea / Gujarat), **MISO wet/dry bands** (hatched / dotted) with the
+MISO phase diagram (right), and **India ARs** (thick red outline). Full-resolution 6-hourly animation:
+`runs/2006_jun10_jul20/overlay_2006_lps_v2_t42.html` (made with `scripts/make_overlay.py`).
+
 ## Status at a glance (19 Nov 2026)
 
 | Layer | Method (source) | Built | Validated against | Result so far |

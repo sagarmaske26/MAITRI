@@ -12,3 +12,4 @@ __pycache__/
 
 # local data locations (machine-specific, never uploaded)
 config/paths_local.json
+!docs/figures/*.gif
