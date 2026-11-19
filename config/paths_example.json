@@ -1,5 +1,7 @@
 {
   "MOAAP_INPUT": "/path/to/preprocessed/ERA5/INPUT_MOAAP_{year}.nc",
   "ERA5_HOURLY_IVT_DIR": "/path/to/ERA5/hourly/vertical_integral_fluxes",
-  "LPS_TEMPESTEXTREMES_LOWDAT": "/path/to/Low.dat"
+  "LPS_TEMPESTEXTREMES_LOWDAT": "/path/to/Low.dat",
+  "ERA5_PL_INDIA_HOURLY": "/path/to/ERA5/pressure_levels/india/{var}_{year}.nc",
+  "ERA5_SURFACE_GEOPOTENTIAL_0P25": "/path/to/ERA5/surface_geopotential_0p25.nc"
 }
