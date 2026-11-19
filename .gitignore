@@ -1,0 +1,14 @@
+# large data / model output stay out of git
+runs/*/output/
+runs/*/input_PR.nc
+data/era5_z600/*.nc
+data/*/*.nc
+data/*.nc
+data/*.pkl
+*.gif
+*.html
+__pycache__/
+*.log
+
+# local data locations (machine-specific, never uploaded)
+config/paths_local.json

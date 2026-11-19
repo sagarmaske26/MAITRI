@@ -1,0 +1,25 @@
+To: William R. Boos (UC Berkeley) — contact address from https://boos.berkeley.edu
+Subject: Request: Hurley & Boos (2015) ERA-Interim LPS track dataset (worldmonsoons.org download not working)
+
+Dear Prof. Boos,
+
+I am [your name], a [PhD student / project researcher] at [IIT Bombay, department], working with Dr. Akshaya Nikumbh
+on a tracking tool for Indian monsoon extremes. Following our project proposal, we are implementing monsoon
+low-pressure system (LPS) detection with the method of Hurley & Boos (2015, QJRMS 141, 1049-1064) on ERA5.
+
+To validate our implementation we would like to compare it with your ERA-Interim track dataset (1979-2012). I filled
+in the request form at worldmonsoons.org/global-monsoon-disturbance-track-dataset, but the site does not respond
+(the connection opens and then times out), so I could not download the files. Would it be possible to send the
+dataset, or a working link?
+
+If you are able to share them, we would also be grateful for the TRACK settings used in that study (in particular
+whether the 850 hPa vorticity was spectrally truncated, e.g. to T42, before feature detection, and the tracking
+constraints). We will of course cite Hurley & Boos (2015) and acknowledge the data source, and use the data only
+for non-commercial research under the stated CC BY-NC-SA licence.
+
+Thank you very much for your time.
+
+Kind regards,
+[your name]
+[position, department, IIT Bombay]
+[email]
