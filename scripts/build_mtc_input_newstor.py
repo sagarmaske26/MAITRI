@@ -24,14 +24,18 @@ def sp_year(Y):
         s = xr.open_dataset(f[0])['sp'].sel(valid_time=slice(f'{Y}-06-01', f'{Y}-09-30T18'))
         s = s.isel(valid_time=np.isin(pd.DatetimeIndex(s.valid_time.values).hour, [0, 6, 12, 18]))
         return s.interp(latitude=LAT, longitude=LON), 'hourly'
-    # 1997-2000: JJAS mean 1988-1996 (topographic mask only)
-    ms = []
-    for g in sorted(glob.glob(f'{SP}/sp_*_hourly.nc')):
-        a, b = map(int, g.split('_')[-2].split('-'))
-        if a >= 1988:
-            s = xr.open_dataset(g)['sp']; t = pd.DatetimeIndex(s.valid_time.values)
-            ms.append(s.isel(valid_time=np.where(t.month.isin([6, 7, 8, 9]))[0]).mean('valid_time'))
-    return xr.concat(ms, 'k').mean('k').interp(latitude=LAT, longitude=LON), 'mean 1988-1996'
+    # 1997-2000: JJAS mean 1988-1996 (topographic mask only), computed once and cached
+    cache = f'{OUT}/sp_mean_JJAS_1988_1996.nc'
+    if not os.path.exists(cache):
+        ms = []
+        for g in sorted(glob.glob(f'{SP}/sp_*_hourly.nc')):
+            a, b = map(int, g.split('_')[-2].split('-'))
+            if a >= 1988:
+                s = xr.open_dataset(g)['sp'].sel(latitude=slice(42, 3), longitude=slice(63, 102))
+                t = pd.DatetimeIndex(s.valid_time.values)
+                ms.append(s.isel(valid_time=np.where(t.month.isin([6, 7, 8, 9]) & np.isin(t.hour, [0, 6, 12, 18]))[0]).mean('valid_time').load())
+        xr.concat(ms, 'k').mean('k').interp(latitude=LAT, longitude=LON).to_dataset(name='sp').to_netcdf(cache)
+    return xr.open_dataset(cache)['sp'], 'mean 1988-1996'
 
 
 for Y in map(int, sys.argv[1:]):

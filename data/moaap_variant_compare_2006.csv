@@ -1,0 +1,31 @@
+,"R0 MOAAP defaults (-12/+8 hPa, -120/+80 m)","R1 thresholds -2/+3 hPa, -15/+10 m",R2 = R1 + 1000x3000 km smoothing + front orography mask
+CY_Objects_n,2,172,132
+CY_Objects_cover_%,0.1,28.8,17.6
+ACY_Objects_n,16,78,93
+ACY_Objects_cover_%,2.9,11.1,8.1
+CY_z500_Objects_n,0,128,160
+CY_z500_Objects_cover_%,0.0,10.3,8.1
+ACY_z500_Objects_n,0,99,149
+ACY_z500_Objects_cover_%,0.0,28.6,14.0
+COL_Objects_n,0,30,41
+COL_Objects_cover_%,0.0,3.6,2.9
+FR_Objects_n,3895,3895,1908
+FR_Objects_cover_%,3.2,3.2,0.9
+FR_over_high_ground_%,9.1,9.1,0.0
+JET_Objects_n,6,6,3
+JET_Objects_cover_%,0.2,0.2,0.1
+MS_Objects_n,22,22,22
+MS_Objects_cover_%,39.5,39.5,39.5
+IVT_Objects_n,34,34,34
+IVT_Objects_cover_%,24.7,24.7,24.7
+AR_Objects_n,4,4,4
+AR_Objects_cover_%,0.1,0.1,0.1
+MCS_Tb_Objects_n,365,365,365
+MCS_Tb_Objects_cover_%,4.5,4.5,4.5
+TC_Objects_n,1,2,3
+TC_Objects_cover_%,0.0,0.0,0.7
+our LPS points inside a MOAAP cyclone %,13.0,97.0,69.0
+our LPS tracks inside >= 1 day,1/6,5/6,5/6
+Vishnu moist LPS points inside %,12.0,61.0,50.0
+Vishnu moist LPS tracks inside >= 1 day,1/6,3/6,3/6
+MOAAP cyclones containing one of our LPS,2/2,18/172,15/132

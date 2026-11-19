@@ -1,0 +1,36 @@
+no,start,end,days,rain_cm,heavy,source,days_with_MTC_point_in_box,days_with_strong_moist_centre_in_box,MTC_track_in_box,any_track_in_box,status
+1,1988-08-15,1988-08-22,8,25,True,HPC,0.0,1.0,False,False,tested
+2,1989-08-20,1989-08-25,5,33,True,HPC,0.0,3.0,True,True,tested
+3,1989-09-11,1989-09-15,5,4,False,HPC,0.0,0.0,False,False,tested
+4,1990-06-26,1990-06-30,5,44,True,HPC,2.0,3.0,False,False,tested
+5,1991-08-13,1991-08-22,10,21,False,HPC,2.0,2.0,False,True,tested
+6,1992-07-18,1992-07-25,8,58,True,HPC,0.0,4.0,True,True,tested
+7,1993-08-18,1993-08-29,12,10,False,HPC,0.0,0.0,False,True,tested
+8,1994-08-22,1994-08-30,9,46,True,HPC,0.0,2.0,False,False,tested
+9,1994-09-14,1994-09-22,9,5,False,HPC,0.0,0.0,False,False,tested
+10,1995-07-04,1995-07-08,5,4,False,HPC,1.0,3.0,False,False,tested
+11,1995-07-11,1995-07-23,13,70,True,HPC,2.0,6.0,False,False,tested
+12,1995-08-10,1995-08-20,11,6,False,HPC,1.0,3.0,False,True,tested
+13,1995-09-06,1995-09-11,6,5,False,HPC,2.0,2.0,True,True,tested
+14,1996-07-20,1996-07-24,5,91,True,HPC,0.0,2.0,False,True,tested
+15,1997-07-04,1997-07-09,6,44,True,HPC,1.0,4.0,False,False,tested
+16,1997-09-06,1997-09-11,6,19,False,HPC,1.0,3.0,True,True,tested
+17,1998-08-30,1998-09-04,6,9,False,HPC,0.0,0.0,False,False,tested
+18,1999-08-04,1999-08-08,5,27,True,HPC,1.0,1.0,False,False,tested
+19,1999-09-02,1999-09-06,5,9,False,HPC,0.0,0.0,False,False,tested
+20,2000-06-27,2000-07-15,19,57,True,HPC,6.0,7.0,False,False,tested
+21,2000-08-18,2000-08-24,7,22,False,HPC,0.0,2.0,False,True,tested
+22,2002-08-06,2002-08-11,6,55,True,,,,,,no data yet
+23,2002-09-18,2002-09-27,10,3,False,,,,,,no data yet
+24,2003-07-01,2003-07-08,8,41,True,,,,,,no data yet
+25,2003-07-12,2003-07-19,8,40,True,,,,,,no data yet
+26,2003-08-01,2003-08-13,13,34,True,,,,,,no data yet
+27,2003-09-13,2003-09-26,14,12,False,,,,,,no data yet
+28,2004-06-29,2004-07-08,10,28,True,,,,,,no data yet
+29,2004-09-12,2004-09-19,8,5,False,,,,,,no data yet
+30,2005-06-24,2005-07-03,10,150,True,,,,,,no data yet
+31,2005-08-23,2005-09-01,10,7,False,,,,,,no data yet
+32,2006-06-28,2006-07-04,7,83,True,CDS,3.0,5.0,True,True,tested
+33,2007-07-31,2007-08-07,8,91,True,,,,,,no data yet
+34,2008-07-27,2008-08-05,10,54,True,,,,,,no data yet
+35,2008-09-12,2008-09-18,7,72,True,,,,,,no data yet
