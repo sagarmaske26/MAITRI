@@ -25,6 +25,7 @@ ap.add_argument('step', type=int); ap.add_argument('name'); ap.add_argument('--m
 ap.add_argument('--ext', default='58,106,0,40')
 ap.add_argument('--lps-hb', default=None, help='data/lps_hb_tracks_YEAR.csv (our Hurley & Boos 2015 tracker)')
 ap.add_argument('--ar', default=None, help='data/ar_india_YEAR.nc (Mahto et al. 2023 India ARs)')
+ap.add_argument('--lps', default=None, help='data/lps_vishnu_tracks_YEAR.csv (Vishnu et al. 2020 method; scripts/export_vishnu_tracks.py)')
 a = ap.parse_args()
 ext = [float(x) for x in a.ext.split(',')]
 times = pd.date_range(a.start, a.end, freq=f'{a.step}h')
@@ -79,7 +80,15 @@ HUNT = None
 if a.year <= 2019:
     hunt = lps.read_hunt('/scratch/deleted_monthly/sagar/raw_datasets/LPS_tracks_Hunt2021/lps-tracks_v2.1.2_1979-2019.csv')
     HUNT = lps.select(hunt, times[0], times[-1], box=(ext[0], ext[1], ext[2], ext[3]))
-if a.lps_hb:
+DEP = set()
+if a.lps:   # Vishnu et al. (2020) tracker, verified against their ERA5 catalogue (methodology/LPS.md)
+    H = pd.read_csv(a.lps, parse_dates=['time'])
+    H = H[(H.time >= times[0] - pd.Timedelta(days=3)) & (H.time <= times[-1])]
+    DEP = set(H[H.depression].track_id)
+    H = H[['track_id', 'time', 'lat', 'lon']]
+    HUNT = None
+    LPSLAB = 'LPS (Vishnu et al. 2020): L low, D depression'
+elif a.lps_hb:
     H = pd.read_csv(a.lps_hb, parse_dates=['time'])[['track_id', 'time', 'lat', 'lon']]
     H = H[(H.time >= times[0] - pd.Timedelta(days=3)) & (H.time <= times[-1])]
     LPSLAB = 'LPS centre + track (Hurley & Boos 2015 method)'
@@ -102,7 +111,9 @@ if a.mtc:
     MT = MT[(MT.time >= times[0] - pd.Timedelta(days=3)) & (MT.time <= times[-1])]
     MTI = lps.interpolate_tracks(MT, times)
 
-LPSNOTE = ('LPS: our tracker, Hurley & Boos (2015) criteria, ERA5 0.75°' + (' (dotted: Hunt et al. catalogue).' if HUNT is not None else '.')) if a.lps_hb \
+LPSNOTE = ('LPS: Vishnu et al. (2020) algorithm (850 hPa streamfunction, TempestExtremes), ERA5 0.25° 6-hourly, moist LPS only; '
+           '\n     reproduces their ERA5 catalogue (CSI 0.90–1.00, 2000–2006).') if a.lps else \
+    ('LPS: our tracker, Hurley & Boos (2015) criteria, ERA5 0.75°' + (' (dotted: Hunt et al. catalogue).' if HUNT is not None else '.')) if a.lps_hb \
     else 'LPS: Hunt et al. track catalogue (6-hourly, interpolated).'
 ARNOTE = ' India ARs: Mahto et al. (2023) criteria, ERA5 daily IVT.' if ARM is not None else ''
 RAIN_LEVELS = [0.5, 1, 2, 5, 10, 20, 50]
@@ -152,12 +163,12 @@ def render(it):
     for tid, g in H.groupby('track_id'):
         past = g[g.time <= t]
         if len(past) and (t - past.time.max()) <= pd.Timedelta(hours=6) and t <= g.time.max():
-            ax.plot(past.lon, past.lat, '-', color='#b71c1c', lw=2.4, transform=ccrs.PlateCarree(), zorder=6)
+            ax.plot(past.lon, past.lat, '-', color='#b71c1c', lw=3.6 if tid in DEP else 2.4, transform=ccrs.PlateCarree(), zorder=6)
     now = HI[HI.time == t]
     now = now[now.lon.between(ext[0], ext[1]) & now.lat.between(ext[2], ext[3])]   # label only centres on the map
     ax.plot(now.lon, now.lat, 'o', ms=17, mfc='#b71c1c', mec='white', mew=2, transform=ccrs.PlateCarree(), zorder=7)
     for r in now.itertuples():
-        ax.text(r.lon + 0.9, r.lat + 0.6, 'L', color='#b71c1c', fontsize=17, fontweight='bold', transform=ccrs.PlateCarree(), zorder=7, clip_on=True)
+        ax.text(r.lon + 0.9, r.lat + 0.6, 'D' if r.track_id in DEP else 'L', color='#b71c1c', fontsize=17, fontweight='bold', transform=ccrs.PlateCarree(), zorder=7, clip_on=True)
     if MTI is not None:
         for tid, g in MT.groupby('track_id'):
             past = g[g.time <= t]

@@ -1,7 +1,7 @@
 # MAITRI — MOAAP + Indian-monsoon layers (LPS, MTC, MISO, India ARs)
 
 Prototype for the MAITRI project (Multiscale Atmospheric variability Tracking tool for precursors of Extreme events over
-India; PI Dr. A. Nikumbh, IIT Bombay). Status: **work in progress** (first build 13 Nov 2026; last update 19 Nov 2026).
+India; PI Dr. A. Nikumbh, IIT Bombay). Status: **work in progress** (first build 13 Nov 2026; last update 24 Nov 2026).
 
 ## Trial run: 12 June – 20 July 2006, every 12 hours
 
@@ -12,13 +12,22 @@ Bengal, 28 Jun – 7 Jul), **MTC** (purple square; Arabian Sea / Gujarat), **MIS
 MISO phase diagram (right), and **India ARs** (thick red outline). Full-resolution 6-hourly animation:
 `runs/2006_jun10_jul20/overlay_2006_lps_v2_t42.html` (made with `scripts/make_overlay.py`).
 
-## Status at a glance (19 Nov 2026)
+## LPS: Vishnu et al. (2020) tracker — done and verified (24 Nov 2026)
+
+![Trial 26 Jun - 8 Jul 2006 with the Vishnu-method LPS tracker (L = low, D = depression)](docs/figures/trial_2006_jun26_jul08_vishnu.gif)
+
+The MAITRI LPS layer now reproduces Vishnu et al. (2020) exactly (850 hPa streamfunction + TempestExtremes): against their
+published ERA5 catalogue, JJAS 2000–2018, **254 of 260 South Asian moist LPS found (98 %), CSI 0.94**, identical positions and
+streamfunction (median difference 0.002 %). Method, verification and data issues: **`docs/lps_vishnu_method.md`**.
+
+## Status at a glance (24 Nov 2026)
 
 | Layer | Method (source) | Built | Validated against | Result so far |
 |---|---|---|---|---|
 | MOAAP objects (18 types) | Prein et al. 2023, upstream code unchanged | ✅ | — (upstream) | runs for 2006 and 2021 |
-| **LPS** (`lps_hb.py` v2) | Hurley & Boos 2015 (proposal method) rebuilt from the TRACK papers (Hodges 1994/1995/1999, Thorncroft & Hodges 2001); full-resolution and T42 versions | ✅ | HB15 yearly counts (their Fig. 4d, 1979–2003); Vishnu et al. 2020 ERA5 tracks | 72 % of HB15's count (11.5 vs 16.0 per summer), depressions too few (1.8 vs 3.9); T42 catches 64 % of Vishnu's moist LPS with 15 % false — **tuning in progress** |
-| **MTC** (`mtc.py`) | Kushwaha et al. 2021 (detection, proposal method) + 2023 (tracking) | ✅ | IMD event list (Choudhury et al. 2018, 35 events 1988–2008); K21 / K23 counts | **validation running** (inputs 1988–2019 downloading) |
+| **LPS** (Vishnu et al. 2020 tracker) | 850 hPa streamfunction (windspharm, below-ground winds = 0) + TempestExtremes with the authors' commands (Zenodo 3890646) | ✅ | Vishnu et al. ERA5 catalogue, JJAS 2000–2018 | **254/260 found (98 %), CSI 0.94 — verified** (`docs/lps_vishnu_method.md`) |
+| LPS (`lps_hb.py` v2, superseded 23 Nov) | Hurley & Boos 2015 rebuilt from the TRACK papers | ✅ | HB15 counts 1979–2003 | 72 % of HB15's count; kept for the record |
+| **MTC** (`mtc.py`) | Kushwaha et al. 2021 (detection, proposal method) + 2023 (tracking); v2 following the authors' code | ✅ (v2 in progress, not yet committed) | IMD event list (Choudhury et al. 2018, 35 events 1988–2008); K21 / K23 counts | **validation running** (ERA5 vorticity 1988–2019 downloading) |
 | **MISO bands** (`miso.py`) | interim: GPCP rain regressed on the IITM MISO index (Suhas et al. 2013) + band objects (Kerns & Chen 2016/2020) | ✅ | — | proposal method (Karmakar et al. 2017, MSSA) **not built yet** |
 | **India ARs** (`ar_india.py`) | Mahto et al. 2023 | ✅ | Mahto et al. 2023 AR-day counts | ~11 vs ~21 AR days per season — **open** |
 
@@ -157,6 +166,9 @@ MOAAP input: preprocessed ERA5 files `INPUT_MOAAP_<year>.nc` (JJAS hourly, globa
 * Hunt, K. M. R., & Fletcher, J. K. (2019). The relationship between Indian monsoon rainfall and low-pressure systems. *Clim. Dyn.*, 53, 1859–1871. https://doi.org/10.1007/s00382-019-04744-x
 * Vishnu, S., Boos, W. R., Ullrich, P. A., & O'Brien, T. A. (2020). Assessing historical variability of South Asian monsoon lows and depressions with an optimized tracking algorithm. *J. Geophys. Res. Atmos.*, 125, e2020JD032977. https://doi.org/10.1029/2020JD032977 (dataset: https://doi.org/10.5281/zenodo.3890646)
 * Ullrich, P. A., & Zarzycki, C. M. (2017). TempestExtremes. *Geosci. Model Dev.*, 10, 1069–1090. https://doi.org/10.5194/gmd-10-1069-2017
+* Ullrich, P. A., Zarzycki, C. M., McClenny, E. E., Pinheiro, M. C., Stansfield, A. M., & Reed, K. A. (2021). TempestExtremes v2.1: a community framework for feature detection, tracking, and analysis in large datasets. *Geosci. Model Dev.*, 14, 5023–5048. https://doi.org/10.5194/gmd-14-5023-2021
+* Dawson, A. (2016). Windspharm: a high-level library for global wind field computations using spherical harmonics. *J. Open Res. Softw.*, 4, e31. https://doi.org/10.5334/jors.129
+* Suhas, D. L., Vishnu, S., Goyal, S., Sarkar, S., Mukhopadhyay, P., Ullrich, P. A., & Boos, W. R. (2024). Automated operational forecasting of monsoon low pressure systems. *Bull. Amer. Meteor. Soc.*, 105. https://doi.org/10.1175/BAMS-D-23-0067.1
 * Kushwaha, P., Sukhatme, J., & Nanjundiah, R. S. (2021). A global tropical survey of mid-tropospheric cyclones. *Mon. Wea. Rev.* https://doi.org/10.1175/MWR-D-20-0222.1 (criteria read from arXiv:2011.13972)
 * Hanley, J., & Caballero, R. (2012). Objective identification and tracking of multicentre cyclones in the ERA-Interim reanalysis dataset. *Q. J. R. Meteorol. Soc.*, 138, 612–625. https://doi.org/10.1002/qj.948
 * Praveen, V., Sandeep, S., & Ajayamohan, R. S. (2015). On the relationship between mean monsoon precipitation and low pressure systems in climate model simulations. *J. Climate*, 28, 5305–5324. https://doi.org/10.1175/JCLI-D-14-00415.1

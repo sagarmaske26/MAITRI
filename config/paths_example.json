@@ -3,5 +3,12 @@
   "ERA5_HOURLY_IVT_DIR": "/path/to/ERA5/hourly/vertical_integral_fluxes",
   "LPS_TEMPESTEXTREMES_LOWDAT": "/path/to/Low.dat",
   "ERA5_PL_INDIA_HOURLY": "/path/to/ERA5/pressure_levels/india/{var}_{year}.nc",
-  "ERA5_SURFACE_GEOPOTENTIAL_0P25": "/path/to/ERA5/surface_geopotential_0p25.nc"
+  "ERA5_SURFACE_GEOPOTENTIAL_0P25": "/path/to/ERA5/surface_geopotential_0p25.nc",
+  "ERA5_U850_HOURLY_GLOBAL_0P25": "/path/to/ERA5/u850_hourly_global_{year}.nc",
+  "ERA5_V850_HOURLY_GLOBAL_0P25": "/path/to/ERA5/v850_hourly_global_{year}.nc",
+  "ERA5_RH850_HOURLY_GLOBAL_0P25": "/path/to/ERA5/rh850_hourly_global_{year}_{month}.nc",
+  "ERA5_MSL_HOURLY_GLOBAL_0P25": "/path/to/ERA5/msl_hourly_global_{year}.nc",
+  "ERA5_LSM_0P25": "/path/to/ERA5/land_sea_mask_0p25.nc",
+  "LPS_VISHNU_ERA5_CATALOGUE": "/path/to/zenodo_3890646/LPS_Global_ERA5.dat",
+  "TRMM_3B42_DIR": "/path/to/TRMM_3B42/netcdf  (files 3B42_{year}.nc)"
 }
